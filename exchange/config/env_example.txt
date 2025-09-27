@@ -1,0 +1,130 @@
+# MarketMimic Crypto Trading Simulator - Environment Variables
+# Copy this file to .env and fill in your actual API keys
+
+# ===========================================
+# 1inch API Configuration
+# ===========================================
+# Get your API key from: https://portal.1inch.dev/
+ONEINCH_API_KEY=your_1inch_api_key_here
+
+# ===========================================
+# Cerebras AI API Configuration
+# ===========================================
+# Get your API key from: https://www.cerebras.net/
+CEREBRAS_API_KEY=your_cerebras_api_key_here
+
+# ===========================================
+# AWS Configuration
+# ===========================================
+# Get your credentials from: https://aws.amazon.com/
+AWS_ACCESS_KEY_ID=your_aws_access_key_here
+AWS_SECRET_ACCESS_KEY=your_aws_secret_key_here
+AWS_DEFAULT_REGION=us-east-1
+
+# ===========================================
+# CoinGecko API Configuration (Optional)
+# ===========================================
+# Get your API key from: https://www.coingecko.com/en/api
+COINGECKO_API_KEY=your_coingecko_api_key_here
+
+# ===========================================
+# Alchemy API Configuration (Optional)
+# ===========================================
+# Get your API key from: https://www.alchemy.com/
+ALCHEMY_API_KEY=your_alchemy_api_key_here
+
+# ===========================================
+# Infura API Configuration (Optional)
+# ===========================================
+# Get your API key from: https://infura.io/
+INFURA_API_KEY=your_infura_api_key_here
+
+# ===========================================
+# Application Configuration
+# ===========================================
+# Development mode (true/false)
+DEBUG_MODE=true
+
+# Log level (DEBUG, INFO, WARNING, ERROR)
+LOG_LEVEL=INFO
+
+# Database configuration
+DB_TABLE_PREFIX=marketmimic_
+
+# ===========================================
+# Trading Configuration
+# ===========================================
+# Default trading parameters
+DEFAULT_SLIPPAGE=1.0
+DEFAULT_GAS_LIMIT=300000
+DEFAULT_GAS_PRICE=20
+
+# ===========================================
+# Frontend Configuration
+# ===========================================
+# React app configuration
+REACT_APP_API_URL=http://localhost:8000
+REACT_APP_WS_URL=ws://localhost:8000/ws
+
+# ===========================================
+# Security Configuration
+# ===========================================
+# JWT secret for authentication
+JWT_SECRET=your_jwt_secret_here
+
+# Session configuration
+SESSION_SECRET=your_session_secret_here
+
+# ===========================================
+# Rate Limiting
+# ===========================================
+# API rate limiting (requests per minute)
+RATE_LIMIT_REQUESTS=100
+RATE_LIMIT_WINDOW=60
+
+# ===========================================
+# WebSocket Configuration
+# ===========================================
+# WebSocket settings
+WS_HEARTBEAT_INTERVAL=30
+WS_MAX_CONNECTIONS=1000
+
+# ===========================================
+# Cache Configuration
+# ===========================================
+# Redis cache settings (if using Redis)
+REDIS_URL=redis://localhost:6379
+CACHE_TTL=300
+
+# ===========================================
+# Monitoring and Analytics
+# ===========================================
+# Sentry for error tracking (optional)
+SENTRY_DSN=your_sentry_dsn_here
+
+# Google Analytics (optional)
+GA_TRACKING_ID=your_ga_tracking_id_here
+
+# ===========================================
+# Email Configuration (Optional)
+# ===========================================
+# SMTP settings for notifications
+SMTP_HOST=smtp.gmail.com
+SMTP_PORT=587
+SMTP_USER=your_email@gmail.com
+SMTP_PASSWORD=your_email_password_here
+
+# ===========================================
+# File Storage
+# ===========================================
+# AWS S3 for file storage (optional)
+S3_BUCKET_NAME=marketmimic-files
+S3_REGION=us-east-1
+
+# ===========================================
+# Development Tools
+# ===========================================
+# Enable development features
+ENABLE_DEV_TOOLS=true
+ENABLE_API_DOCS=true
+ENABLE_DEBUG_PANEL=true
