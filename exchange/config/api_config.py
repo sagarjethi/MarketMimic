@@ -23,6 +23,10 @@ class APIConfig:
         self.cerebras_api_key = os.getenv('CEREBRAS_API_KEY')
         self.cerebras_base_url = "https://api.cerebras.ai"
         
+        # ASI:One API Configuration (Fetch.ai)
+        self.asi_one_api_key = os.getenv('ASI_ONE_API_KEY')
+        self.asi_one_base_url = "https://api.asi1.ai/v1"
+        
         # AWS Configuration
         self.aws_access_key = os.getenv('AWS_ACCESS_KEY_ID')
         self.aws_secret_key = os.getenv('AWS_SECRET_ACCESS_KEY')
@@ -68,6 +72,22 @@ class APIConfig:
             "base_url": self.cerebras_base_url,
             "headers": {
                 "Authorization": f"Bearer {self.cerebras_api_key}",
+                "Content-Type": "application/json"
+            }
+        }
+    
+    def get_asi_one_config(self) -> Dict[str, str]:
+        """
+        Get ASI:One API configuration
+        
+        Returns:
+            Dict containing ASI:One API settings
+        """
+        return {
+            "api_key": self.asi_one_api_key,
+            "base_url": self.asi_one_base_url,
+            "headers": {
+                "Authorization": f"Bearer {self.asi_one_api_key}",
                 "Content-Type": "application/json"
             }
         }
@@ -148,6 +168,7 @@ class APIConfig:
         return {
             "oneinch": bool(self.oneinch_api_key),
             "cerebras": bool(self.cerebras_api_key),
+            "asi_one": bool(self.asi_one_api_key),
             "aws": bool(self.aws_access_key and self.aws_secret_key),
             "coingecko": True,  # Free tier available
             "alchemy": bool(self.alchemy_api_key),
@@ -182,6 +203,7 @@ def get_api_config(service: str) -> Optional[Dict[str, str]]:
     config_methods = {
         "oneinch": api_config.get_oneinch_config,
         "cerebras": api_config.get_cerebras_config,
+        "asi_one": api_config.get_asi_one_config,
         "aws": api_config.get_aws_config,
         "coingecko": api_config.get_coingecko_config,
         "alchemy": api_config.get_alchemy_config,
@@ -214,6 +236,7 @@ def print_config_status():
     print("To configure APIs, set the following environment variables:")
     print("- ONEINCH_API_KEY: For 1inch DEX aggregator")
     print("- CEREBRAS_API_KEY: For AI news generation")
+    print("- ASI_ONE_API_KEY: For Fetch.ai ASI:One AI agents")
     print("- AWS_ACCESS_KEY_ID: For AWS DynamoDB")
     print("- AWS_SECRET_ACCESS_KEY: For AWS DynamoDB")
     print("- COINGECKO_API_KEY: For crypto price data (optional)")
